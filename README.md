@@ -6,31 +6,25 @@
 ![Ansible](https://img.shields.io/badge/Config-Ansible-EE0000?logo=ansible&logoColor=white)
 ![Docker](https://img.shields.io/badge/Containers-Docker-2496ED?logo=docker&logoColor=white)
 
-A hands-on AWS project demonstrating two application delivery patterns in one infrastructure repository:
+A hands-on AWS project demonstrating two application delivery patterns: a containerised AI chatbot on ECS Fargate and a VM-based Flask recipe application deployed with Jenkins and Ansible. Infrastructure is provisioned using Terraform in AWS Mumbai (`ap-south-1`).
 
-1. **AI Chatbot:** container build and deployment using AWS CodeBuild, Amazon ECR and Amazon ECS Fargate behind an Application Load Balancer.
-2. **Recipe application:** VM-based deployment using Jenkins, Terraform and Ansible on Amazon Linux.
-
-Infrastructure is provisioned using Terraform in the `ap-south-1` region.
-
-## Architecture at a glance
+## Architecture
 
 ```mermaid
 flowchart TB
-    GH[GitHub source] --> CB[AWS CodeBuild]
-    CB --> ECR[Amazon ECR]
-    ECR --> ECS[ECS Fargate service]
-    ECS --> ALB[Application Load Balancer]
-    ALB --> CHAT[AI Chatbot]
-
-    GH --> J[Jenkins pipeline]
-    J --> TF[Terraform]
-    TF --> EC2[Recipe EC2 instance]
-    J --> AN[Ansible playbook]
-    AN --> EC2
-    EC2 --> N[Nginx]
-    N --> G[Gunicorn]
-    G --> RECIPE[Flask Recipe App]
+  GH[GitHub] --> CB[CodeBuild]
+  CB --> ECR[Amazon ECR]
+  ECR --> ECS[ECS Fargate]
+  ECS --> ALB[Application Load Balancer]
+  ALB --> CHAT[AI Chatbot]
+  GH --> J[Jenkins]
+  J --> TF[Terraform]
+  TF --> EC2[Recipe EC2]
+  J --> AN[Ansible]
+  AN --> EC2
+  EC2 --> N[Nginx]
+  N --> G[Gunicorn]
+  G --> APP[Flask Recipe App]
 ```
 
 ## Application 1 — AI Chatbot
@@ -38,77 +32,61 @@ flowchart TB
 | Area | Implementation |
 |---|---|
 | Application | Python / Flask |
-| Container build | Docker |
-| Build automation | AWS CodeBuild |
-| Image registry | Amazon ECR |
+| Image build | Docker + AWS CodeBuild |
+| Registry | Amazon ECR |
 | Runtime | Amazon ECS Fargate |
-| Traffic entry | Application Load Balancer |
+| Traffic | Application Load Balancer |
 | AI integration | Groq API |
 
-**Deployment flow**
-
-1. Push application changes to GitHub.
-2. CodeBuild builds and tags the container image.
-3. The image is pushed to Amazon ECR.
-4. The ECS service is updated to run the new image.
-5. Fargate runs the task behind the load balancer.
+**Flow:** GitHub push → CodeBuild image build → ECR push → ECS service update → Fargate task behind ALB.
 
 ## Application 2 — Recipe App
 
 | Area | Implementation |
 |---|---|
-| Application | Python / Flask |
-| Database | SQLite |
+| Application | Python / Flask + SQLite |
 | CI/CD | Jenkins |
 | Infrastructure | Terraform / EC2 |
-| Configuration management | Ansible |
-| Application server | Gunicorn |
+| Configuration | Ansible |
+| App server | Gunicorn |
 | Reverse proxy | Nginx |
 
-**Deployment flow**
+**Flow:** GitHub push → Jenkins → Terraform provisioning → Ansible configuration and deployment → Nginx/Gunicorn application runtime.
 
-1. Jenkins checks out the application source.
-2. Terraform provisions the application EC2 instance.
-3. Jenkins obtains the instance details from Terraform outputs.
-4. Ansible installs dependencies and deploys the application.
-5. Gunicorn runs the Flask app and Nginx exposes it over HTTP.
-
-## Repository navigation
+## Explore the repository
 
 <details>
-<summary>Application and infrastructure directories</summary>
+<summary>Directory guide</summary>
 
 - `app1-ai-chatbot/` — chatbot application, Dockerfile and build specification.
 - `app2-recipe-app/` — Flask recipe application.
 - `terraform/` — AWS infrastructure definitions.
-- `jenkins/` — Jenkins pipeline files.
+- `jenkins/` — pipeline files.
 - `ansible/` — configuration and deployment playbooks.
-- `scripts/` — supporting automation scripts.
+- `scripts/` — supporting automation.
 
 </details>
 
-## Key engineering concepts
+## Engineering concepts
 
 - Infrastructure as Code and repeatable provisioning.
-- CI/CD automation across container and VM deployment models.
+- CI/CD for container and VM deployment models.
 - Docker image build and registry workflow.
 - Configuration management with Ansible.
 - Separation of build, deployment and runtime responsibilities.
-- AWS IAM roles and secret injection patterns.
+- IAM roles and secret injection patterns.
 
 ## Security checklist
 
-- Store API keys and credentials in a secrets manager or CI/CD credential store.
-- Never commit real API keys, SSH private keys, or populated secret files.
+- Keep API keys and credentials in a secrets manager or CI/CD credential store.
+- Never commit real API keys, SSH private keys or populated secret files.
 - Restrict SSH ingress to trusted IP ranges.
 - Apply least-privilege IAM permissions.
 - Review Terraform plans before applying changes.
 
-> This is a demonstration project. Verify current AWS resources, IAM policies, networking rules and secret configuration before deploying it in a live environment.
+> Demonstration project: verify current AWS resources, IAM policies, networking rules and secret configuration before live deployment.
 
-## Further documentation
-
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for the detailed architecture and deployment flows.
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for additional design and deployment details.
 
 ---
 Maintained by **Rahul Bonkur**.
