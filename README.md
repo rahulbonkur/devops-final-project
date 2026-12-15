@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=260&section=header&text=MULTI-APPLICATION%20DEVOPS&fontSize=34&fontColor=ffffff&fontAlignY=38&desc=CLOUD%20NATIVE%20%20%E2%80%A2%20%20CONTAINERS%20%20%E2%80%A2%20%20DELIVERY&descSize=14&descAlignY=58&animation=twinkling&color=0:050816,18:a78bfa,48:06b6d4,78:f472b6,100:090b1a&stroke=a78bfa&strokeWidth=2" width="100%" alt="MULTI-APPLICATION DEVOPS"/>
+<img src="https://capsule-render.vercel.app/api?type=shark&height=245&section=header&text=MULTI-APPLICATION%20DEVOPS&fontSize=32&fontColor=ffffff&fontAlignY=40&desc=CLOUD%20NATIVE%20%E2%80%A2%20CONTAINERS%20%E2%80%A2%20DELIVERY&descSize=13&descAlignY=60&animation=fadeIn&color=0:160b2b,35:7c3aed,70:db2777,100:f0abfc&stroke=7c3aed&strokeWidth=1" width="100%" alt="MULTI-APPLICATION DEVOPS"/>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=2800&pause=900&color=a78bfa&center=true&vCenter=true&width=760&lines=CLOUD%20NATIVE%20%20%E2%80%A2%20%20CONTAINERS%20%20%E2%80%A2%20%20DELIVERY" alt="Animated project tagline"/>
-
-[![GitHub](https://img.shields.io/badge/OPEN%20SOURCE-0B1020?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rahulbonkur/devops-final-project) [![Profile](https://img.shields.io/badge/ENGINEER-RAHUL%20BONKUR-111827?style=for-the-badge&logo=github&logoColor=a78bfa)](https://github.com/rahulbonkur)
+[![SOURCE](https://img.shields.io/badge/SOURCE%20CODE-0b1020?style=for-the-badge&logo=github&logoColor=f0abfc)](https://github.com/rahulbonkur/devops-final-project) &nbsp; [![ENGINEER](https://img.shields.io/badge/ENGINEER-RAHUL%20BONKUR-111827?style=for-the-badge&logo=github&logoColor=7c3aed)](https://github.com/rahulbonkur)
 
 </div>
 
