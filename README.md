@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/project-cover.svg" width="100%" alt="APPLICATION / DELIVERY — CLOUD ENGINEERING"/>
+<img src="./assets/project-cover.gif" width="100%" alt="APPLICATION / DELIVERY — CLOUD ENGINEERING"/>
 
 [ PROJECT OVERVIEW ](./) &nbsp; · &nbsp; [ SOURCE CODE ](https://github.com/rahulbonkur/devops-final-project) &nbsp; · &nbsp; [ AUTHOR ](https://github.com/rahulbonkur)
 
@@ -104,6 +104,6 @@ Maintained by **Rahul Bonkur**.
 
 <div align="center">
 
-<img src="./assets/project-footer.svg" width="100%" alt="CLOUD ENGINEERING footer"/>
+<img src="./assets/project-footer.gif" width="100%" alt="CLOUD ENGINEERING footer"/>
 
 </div>
