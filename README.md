@@ -1,8 +1,12 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=shark&height=245&section=header&text=MULTI-APPLICATION%20DEVOPS&fontSize=32&fontColor=ffffff&fontAlignY=40&desc=CLOUD%20NATIVE%20%E2%80%A2%20CONTAINERS%20%E2%80%A2%20DELIVERY&descSize=13&descAlignY=60&animation=fadeIn&color=0:160b2b,35:7c3aed,70:db2777,100:f0abfc&stroke=7c3aed&strokeWidth=1" width="100%" alt="MULTI-APPLICATION DEVOPS"/>
+![CLOUD NATIVE](https://img.shields.io/badge/CLOUD%2520ENGINEERING%2520%2F%252003-7C3AED?style=flat-square&labelColor=111827)
 
-[![SOURCE](https://img.shields.io/badge/SOURCE%20CODE-0b1020?style=for-the-badge&logo=github&logoColor=f0abfc)](https://github.com/rahulbonkur/devops-final-project) &nbsp; [![ENGINEER](https://img.shields.io/badge/ENGINEER-RAHUL%20BONKUR-111827?style=for-the-badge&logo=github&logoColor=7c3aed)](https://github.com/rahulbonkur)
+# Multi-Application DevOps Platform
+
+**CONTAINERS  ·  CI/CD  ·  APPLICATION DELIVERY**
+
+[Overview](#) &nbsp;·&nbsp; [Source code](https://github.com/rahulbonkur/devops-final-project) &nbsp;·&nbsp; [Author](https://github.com/rahulbonkur)
 
 </div>
 
