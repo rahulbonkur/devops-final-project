@@ -1,12 +1,8 @@
 <div align="center">
 
-![CLOUD NATIVE](https://img.shields.io/badge/CLOUD%2520ENGINEERING%2520%2F%252003-7C3AED?style=flat-square&labelColor=111827)
+<img src="./assets/project-cover.svg" width="100%" alt="APPLICATION / DELIVERY — CLOUD ENGINEERING"/>
 
-# Multi-Application DevOps Platform
-
-**CONTAINERS  ·  CI/CD  ·  APPLICATION DELIVERY**
-
-[Overview](#) &nbsp;·&nbsp; [Source code](https://github.com/rahulbonkur/devops-final-project) &nbsp;·&nbsp; [Author](https://github.com/rahulbonkur)
+[ PROJECT OVERVIEW ](./) &nbsp; · &nbsp; [ SOURCE CODE ](https://github.com/rahulbonkur/devops-final-project) &nbsp; · &nbsp; [ AUTHOR ](https://github.com/rahulbonkur)
 
 </div>
 
@@ -102,3 +98,12 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for additional design and deployment de
 
 ---
 Maintained by **Rahul Bonkur**.
+
+
+---
+
+<div align="center">
+
+<img src="./assets/project-footer.svg" width="100%" alt="CLOUD ENGINEERING footer"/>
+
+</div>
