@@ -1,111 +1,114 @@
-# DevOps Final Project – Cloud Architecture & Deployment Flows
+# AWS Multi-Application DevOps Deployment
 
-## 1. Project Overview
-This project demonstrates two distinct, real-world deployment strategies on AWS using modern DevOps tooling and best practices.
+![AWS](https://img.shields.io/badge/Cloud-AWS-232F3E?logo=amazonaws&logoColor=white)
+![Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC?logo=terraform&logoColor=white)
+![Jenkins](https://img.shields.io/badge/CI%2FCD-Jenkins-D24939?logo=jenkins&logoColor=white)
+![Ansible](https://img.shields.io/badge/Config-Ansible-EE0000?logo=ansible&logoColor=white)
+![Docker](https://img.shields.io/badge/Containers-Docker-2496ED?logo=docker&logoColor=white)
 
-- **App-1 (AI Chatbot)**: Containerized, serverless deployment using **AWS ECS Fargate**, built and deployed via **AWS CodeBuild**.
-- **App-2 (Recipe App)**: VM-based deployment using **Jenkins + Ansible** on **Amazon Linux 2023**.
+A hands-on AWS project demonstrating two application delivery patterns in one infrastructure repository:
 
-All infrastructure is provisioned using **Terraform (Infrastructure as Code)**.
+1. **AI Chatbot:** container build and deployment using AWS CodeBuild, Amazon ECR and Amazon ECS Fargate behind an Application Load Balancer.
+2. **Recipe application:** VM-based deployment using Jenkins, Terraform and Ansible on Amazon Linux.
+
+Infrastructure is provisioned using Terraform in the `ap-south-1` region.
+
+## Architecture at a glance
+
+```mermaid
+flowchart TB
+    GH[GitHub source] --> CB[AWS CodeBuild]
+    CB --> ECR[Amazon ECR]
+    ECR --> ECS[ECS Fargate service]
+    ECS --> ALB[Application Load Balancer]
+    ALB --> CHAT[AI Chatbot]
+
+    GH --> J[Jenkins pipeline]
+    J --> TF[Terraform]
+    TF --> EC2[Recipe EC2 instance]
+    J --> AN[Ansible playbook]
+    AN --> EC2
+    EC2 --> N[Nginx]
+    N --> G[Gunicorn]
+    G --> RECIPE[Flask Recipe App]
+```
+
+## Application 1 — AI Chatbot
+
+| Area | Implementation |
+|---|---|
+| Application | Python / Flask |
+| Container build | Docker |
+| Build automation | AWS CodeBuild |
+| Image registry | Amazon ECR |
+| Runtime | Amazon ECS Fargate |
+| Traffic entry | Application Load Balancer |
+| AI integration | Groq API |
+
+**Deployment flow**
+
+1. Push application changes to GitHub.
+2. CodeBuild builds and tags the container image.
+3. The image is pushed to Amazon ECR.
+4. The ECS service is updated to run the new image.
+5. Fargate runs the task behind the load balancer.
+
+## Application 2 — Recipe App
+
+| Area | Implementation |
+|---|---|
+| Application | Python / Flask |
+| Database | SQLite |
+| CI/CD | Jenkins |
+| Infrastructure | Terraform / EC2 |
+| Configuration management | Ansible |
+| Application server | Gunicorn |
+| Reverse proxy | Nginx |
+
+**Deployment flow**
+
+1. Jenkins checks out the application source.
+2. Terraform provisions the application EC2 instance.
+3. Jenkins obtains the instance details from Terraform outputs.
+4. Ansible installs dependencies and deploys the application.
+5. Gunicorn runs the Flask app and Nginx exposes it over HTTP.
+
+## Repository navigation
+
+<details>
+<summary>Application and infrastructure directories</summary>
+
+- `app1-ai-chatbot/` — chatbot application, Dockerfile and build specification.
+- `app2-recipe-app/` — Flask recipe application.
+- `terraform/` — AWS infrastructure definitions.
+- `jenkins/` — Jenkins pipeline files.
+- `ansible/` — configuration and deployment playbooks.
+- `scripts/` — supporting automation scripts.
+
+</details>
+
+## Key engineering concepts
+
+- Infrastructure as Code and repeatable provisioning.
+- CI/CD automation across container and VM deployment models.
+- Docker image build and registry workflow.
+- Configuration management with Ansible.
+- Separation of build, deployment and runtime responsibilities.
+- AWS IAM roles and secret injection patterns.
+
+## Security checklist
+
+- Store API keys and credentials in a secrets manager or CI/CD credential store.
+- Never commit real API keys, SSH private keys, or populated secret files.
+- Restrict SSH ingress to trusted IP ranges.
+- Apply least-privilege IAM permissions.
+- Review Terraform plans before applying changes.
+
+> This is a demonstration project. Verify current AWS resources, IAM policies, networking rules and secret configuration before deploying it in a live environment.
+
+## Further documentation
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for the detailed architecture and deployment flows.
 
 ---
-
-## 2. Infrastructure (Terraform)
-**Region**: `ap-south-1` (Mumbai)
-
-| Component | Description |
-|--------|------------|
-| **VPC** | Custom VPC with public subnets and internet gateway |
-| **Security Groups** | App-specific access (ALB/ECS + EC2 SSH/HTTP) |
-| **IAM Roles** | Least-privilege roles for CodeBuild, ECS Tasks, EC2 |
-| **Key Pair** | `mykey` (private key stored securely on Jenkins Master) |
-| **State** | Remote Terraform state stored in **Amazon S3** |
-
----
-
-## 3. Application 1: AI Chatbot (Containerized)
-**Stack**: Python (Flask) + **Groq API (Llama-3-70b)**  
-**Architecture**: Serverless Containers (ECS Fargate)
-
-### Deployment Flow (GitOps)
-1. Developer pushes code to GitHub (`app1-ai-chatbot/`)
-2. **AWS CodeBuild** is triggered:
-   - Builds Docker image
-   - Tags image with commit hash and `latest`
-   - Pushes image to **Amazon ECR**
-3. CodeBuild triggers **ECS Service update**
-4. **ECS Fargate** pulls image and runs the task behind an **Application Load Balancer**
-
-### Runtime
-- Stateless containers
-- Load balanced via ALB
-- Auto-managed compute via Fargate
-
-**Key Files**
-- `app1-ai-chatbot/Dockerfile`
-- `app1-ai-chatbot/buildspec.yml`
-- `terraform/ecr.tf`, `terraform/ecs.tf`, `terraform/codebuild.tf`
-
----
-
-## 4. Application 2: Recipe App (VM-Based)
-**Stack**: Python (Flask) + SQLite  
-**Architecture**: Traditional VM deployment with configuration management
-
-### Deployment Flow (Jenkins + Ansible)
-1. Code pushed to GitHub (`app2-recipe-app/`)
-2. Jenkins pipeline is triggered
-3. Terraform provisions **Recipe Slave EC2** (Amazon Linux 2023)
-4. Jenkins fetches Slave IP from Terraform outputs
-5. Jenkins runs **Ansible Playbook**:
-   - Installs system packages
-   - Creates application user
-   - Deploys code
-   - Configures Gunicorn + systemd
-   - Configures Nginx reverse proxy
-
-### Runtime
-- Nginx (Port 80) → Gunicorn (Port 5000) → Flask
-- App runs as non-root user
-- Mutable VM deployment
-
-**Key Files**
-- `jenkins/Jenkinsfile`
-- `ansible/playbooks/deploy-recipe-app.yml`
-- `terraform/ec2-slave.tf`
-
----
-
-## 5. Secrets & Configuration
-### App-1 (ECS)
-- **GROQ_API_KEY**
-- **GROQ_MODEL**
-
-> Note: API key is temporarily hardcoded for demo purposes.  
-> In production, secrets should be injected via ECS Task Definitions or AWS Secrets Manager.
-
-### App-2 (VM)
-- SSH key stored securely on Jenkins Master
-- App runs as `appuser`
-- Gunicorn managed via systemd
-
----
-
-## 6. Verification
-- **AI Chatbot**: Access via ALB DNS Name
-- **Recipe App**: Access via EC2 Public IP
-
----
-
-## 7. Key DevOps Concepts Demonstrated
-- Infrastructure as Code (Terraform)
-- CI/CD Pipelines (CodeBuild + Jenkins)
-- Containerization & Serverless Compute (ECS Fargate)
-- Configuration Management (Ansible)
-- IAM Least Privilege
-- Production-grade service management (systemd, Nginx, Gunicorn)
-
----
-
-## 8. Architecture Summary
-This project intentionally demonstrates **both modern container-based deployments and traditional VM-based deployments**, showcasing a strong understanding of real-world DevOps trade-offs.
+Maintained by **Rahul Bonkur**.
