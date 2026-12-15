@@ -1,4 +1,12 @@
-# AWS Multi-Application DevOps Deployment
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=venom&height=220&color=0:090d1a,50:172554,100:8b5cf6&text=MULTI-APPLICATION%20DEVOPS&fontColor=ffffff&fontSize=34&fontAlignY=40&desc=AWS%20%E2%80%A2%20ECS%20%E2%80%A2%20DOCKER%20%E2%80%A2%20CI%2FCD&descAlignY=60&animation=fadeIn&stroke=8b5cf6&strokeWidth=1" width="100%" alt="MULTI-APPLICATION DEVOPS"/>
+
+[![GitHub](https://img.shields.io/badge/GITHUB-rahulbonkur-0b1020?style=for-the-badge&logo=github&logoColor=white)](https://github.com/rahulbonkur) [![Explore](https://img.shields.io/badge/EXPLORE-SOURCE%20CODE-111827?style=for-the-badge&logo=github&logoColor=8b5cf6)](https://github.com/rahulbonkur/devops-final-project)
+
+</div>
+
+---
 
 ![AWS](https://img.shields.io/badge/Cloud-AWS-232F3E?logo=amazonaws&logoColor=white)
 ![Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC?logo=terraform&logoColor=white)
